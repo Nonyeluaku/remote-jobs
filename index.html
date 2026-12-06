@@ -2,46 +2,56 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenRemote – live remote jobs for English speakers</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1a1d23;--mu:#667085;--bd:#e3e6eb;--ac:#2557d6;--acx:#fff;--ok:#0f7b4a;--okb:#e2f5ec}
-@media (prefers-color-scheme:dark){:root{--bg:#101216;--card:#181b21;--tx:#eceff4;--mu:#98a2b3;--bd:#2a2f38;--ac:#6c93ff;--acx:#0b1020;--ok:#5fd6a0;--okb:#13291f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif}
-.w{max-width:1000px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mu);margin:0 0 18px}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
-label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
-select,input[type=search]{width:100%;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
-.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:8px 0 12px;color:var(--mu);font-size:14px}.bar label{display:inline;font-size:14px;margin-left:10px}
-.j{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}.j h2{font-size:18px;margin:0}.co{color:var(--mu);margin:2px 0 8px}
-.t{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.t span{font-size:12px;border:1px solid var(--bd);border-radius:20px;padding:2px 9px;color:var(--mu)}
-.t .v{background:var(--okb);color:var(--ok);border-color:transparent;font-weight:600}
-.j p{margin:0 0 12px}.b{display:flex;flex-wrap:wrap;gap:8px}
-.b a,.b button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;text-decoration:none}
-.b .ap{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}.b .on{border-color:var(--ac);color:var(--ac);font-weight:600}
-.note,.e{font-size:13px;color:var(--mu)}.e{text-align:center;padding:30px}.note{border-top:1px solid var(--bd);margin-top:24px;padding-top:12px}
-</style></head><body><div class="w">
-<h1>OpenRemote</h1><p class="sub" id="up">Loading live jobs…</p>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#161a2b;--mu:#667085;--bd:#e4e8f1;--ac:#4f46e5;--ac2:#0ea5e9;--ok:#0f7b4a;--okb:#dcf5e8;--sh:0 1px 3px rgba(20,30,70,.08),0 8px 24px rgba(20,30,70,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1020;--card:#161a2e;--tx:#eef0fa;--mu:#9aa3c0;--bd:#262c47;--ac:#8b85ff;--ac2:#38bdf8;--ok:#5fd6a0;--okb:#12301f;--sh:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;padding:44px 16px 78px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,42px);letter-spacing:-.5px}.hero p{margin:0 auto;max-width:560px;opacity:.92}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 12px;font-size:13px;margin-top:14px}
+.w{max-width:1000px;margin:-52px auto 0;padding:0 16px 48px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+label{font-size:12px;font-weight:600;color:var(--mu);display:block;margin-bottom:4px}
+select,input[type=search]{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+select:focus,input:focus{outline:2px solid var(--ac);border-color:transparent}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 2px;color:var(--mu);font-size:14px}.bar label{display:inline;font-size:14px;font-weight:400;margin-left:12px}
+.j{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--sc,var(--ac));border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:var(--sh);transition:transform .15s}
+.j:hover{transform:translateY(-2px)}.j h2{font-size:18px;margin:0}.co{color:var(--mu);margin:2px 0 10px}
+.t{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.t span{font-size:12px;background:var(--bg);border-radius:20px;padding:3px 10px;color:var(--mu)}
+.t .v{background:var(--okb);color:var(--ok);font-weight:600}.t .s{background:var(--sc);color:#fff;font-weight:600}.t .w2{background:rgba(79,70,229,.12);color:var(--ac);font-weight:600}
+.j p{margin:0 0 14px;color:var(--mu)}.b{display:flex;flex-wrap:wrap;gap:8px}
+.b a,.b button{font:inherit;font-size:14px;padding:9px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;text-decoration:none}
+.b a:hover,.b button:hover{border-color:var(--ac)}.b .ap{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;border:0;font-weight:600}.b .on{border-color:var(--ac);color:var(--ac);font-weight:600}
+.more{display:block;margin:10px auto;padding:10px 22px;border-radius:10px;border:0;background:var(--ac);color:#fff;font:inherit;cursor:pointer}
+.note,.e{font-size:13px;color:var(--mu)}.e{text-align:center;padding:30px}.note{margin-top:24px}
+</style></head><body>
+<div class="hero"><h1>🌍 OpenRemote</h1><p>Live remote jobs for English speakers worldwide, from job boards and company career pages.</p><span class="pill" id="up">Loading…</span></div>
+<div class="w">
 <div class="f">
 <div><label for="q">Search</label><input id="q" type="search" placeholder="Title or company"></div>
 <div><label for="c">Country I live in</label><select id="c"></select></div>
-<div><label for="k">Category</label><select id="k"></select></div>
+<div><label for="r">Region / timezone</label><select id="r"></select></div>
+<div><label for="k">Industry</label><select id="k"></select></div>
 <div><label for="y">Contract type</label><select id="y"></select></div>
 <div><label for="s">Source</label><select id="s"></select></div>
 <div><label for="v">Visa sponsorship</label><select id="v"><option value="">Any</option><option value="yes">Mentioned / offered</option><option value="no">Not offered</option></select></div>
 </div>
 <div class="bar"><span id="n"></span><span><label><input type="checkbox" id="ws"> Saved only</label></span></div>
-<div id="L"></div>
-<p class="note">Jobs come from Remotive, Arbeitnow, Remote OK and Jobicy public feeds, refreshed automatically every few hours. “Verified” means the ad link was reachable at the last refresh. Visa info is detected from the ad text and may be incomplete, so confirm with the employer.</p>
+<div id="L"></div><button class="more" id="m" hidden>Show more jobs</button>
+<p class="note">Sources: Remotive, Arbeitnow, Remote OK, Jobicy and official company career pages (Greenhouse, Lever, Ashby), refreshed every few hours. “Verified” means the ad link was reachable at the last refresh. Visa info is read from the ad text and may be incomplete, so confirm with the employer. Jobs open “worldwide” show for every country.</p>
 </div>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-let J=[],S=new Set();try{S=new Set(JSON.parse(localStorage.getItem("saved")||"[]"))}catch(e){}
-const uniq=a=>[...new Set(a.filter(Boolean))].sort(),fill=(id,l,a)=>$(id).innerHTML=`<option value="">${l}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
+const CTRY=["Nigeria","Ghana","Kenya","South Africa","Egypt","Morocco","Rwanda","Uganda","Tanzania","Ethiopia","Senegal","United States","Canada","United Kingdom","Ireland","Germany","France","Spain","Portugal","Netherlands","Poland","Sweden","Italy","Switzerland","United Arab Emirates","Saudi Arabia","Israel","Turkey","India","Pakistan","Philippines","Singapore","Indonesia","Australia","New Zealand","Brazil","Mexico","Argentina","Colombia","Chile"].sort();
+const COL={"Fintech":"#059669","E-commerce":"#ea580c","Health & Wellness":"#db2777","EdTech":"#7c3aed","Marketing":"#d97706","Tech":"#4f46e5"};
 const VL={yes:"🛂 Visa sponsorship mentioned",no:"No visa sponsorship"};
-function render(){const q=$("q").value.toLowerCase(),c=$("c").value,k=$("k").value,y=$("y").value,s=$("s").value,v=$("v").value;
-const r=J.filter(j=>(!q||(j.title+j.company).toLowerCase().includes(q))&&(!c||j.countries.includes("Worldwide")||j.countries.includes(c))&&(!k||j.category.includes(k))&&(!y||j.type===y)&&(!s||j.source===s)&&(!v||j.visa===v)&&(!$("ws").checked||S.has(j.id))).slice(0,200);
-$("n").textContent=r.length+" jobs shown";
-$("L").innerHTML=r.length?r.map(j=>`<article class="j"><h2>${esc(j.title)}</h2><div class="co">${esc(j.company)} · via ${esc(j.source)}</div><div class="t"><span class="v">✓ Verified source</span><span>${j.countries.includes("Worldwide")?"🌍 Worldwide":esc(j.countries.join(", "))}</span>${j.category?`<span>${esc(j.category)}</span>`:""}${j.type?`<span>${esc(j.type)}</span>`:""}${j.salary?`<span>${esc(j.salary)}</span>`:""}${VL[j.visa]?`<span>${VL[j.visa]}</span>`:""}</div><p>${esc(j.summary)}</p><div class="b"><a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">View original ad ↗</a><button data-i="${esc(j.id)}" class="${S.has(j.id)?"on":""}">${S.has(j.id)?"★ Saved":"☆ Save"}</button><a class="ap" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Apply</a></div></article>`).join(""):'<div class="e">No jobs match these filters.</div>'}
-document.addEventListener("input",render);
+let J=[],S=new Set(),N=40;try{S=new Set(JSON.parse(localStorage.getItem("saved")||"[]"))}catch(e){}
+const uniq=a=>[...new Set(a.filter(Boolean))].sort(),fill=(id,l,a)=>$(id).innerHTML=`<option value="">${l}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
+function render(){const q=$("q").value.toLowerCase(),c=$("c").value,r=$("r").value,k=$("k").value,y=$("y").value,s=$("s").value,v=$("v").value;
+const all=J.filter(j=>{const ww=j.countries.includes("Worldwide");return(!q||(j.title+j.company).toLowerCase().includes(q))&&(!c||ww||j.countries.includes(c))&&(!r||ww||j.regions.includes(r))&&(!k||j.sector===k)&&(!y||j.type===y)&&(!s||j.source===s)&&(!v||j.visa===v)&&(!$("ws").checked||S.has(j.id))});
+const r2=all.slice(0,N);$("n").textContent=all.length+" jobs found";$("m").hidden=all.length<=N;
+$("L").innerHTML=r2.length?r2.map(j=>`<article class="j" style="--sc:${COL[j.sector]||"#4f46e5"}"><h2>${esc(j.title)}</h2><div class="co">${esc(j.company)} · via ${esc(j.source)}</div><div class="t"><span class="s">${esc(j.sector)}</span><span class="v">✓ Verified source</span><span class="w2">${j.countries.includes("Worldwide")?"🌍 Open worldwide":"📍 "+esc(j.countries.slice(0,6).join(", "))+(j.countries.length>6?" +"+(j.countries.length-6):"")}</span>${j.type?`<span>${esc(j.type)}</span>`:""}${j.salary?`<span>${esc(j.salary)}</span>`:""}${VL[j.visa]?`<span>${VL[j.visa]}</span>`:""}</div><p>${esc(j.summary)}</p><div class="b"><a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">View original ad ↗</a><button data-i="${esc(j.id)}" class="${S.has(j.id)?"on":""}">${S.has(j.id)?"★ Saved":"☆ Save"}</button><a class="ap" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Apply</a></div></article>`).join(""):'<div class="e">No jobs match these filters. Try widening them.</div>'}
+document.addEventListener("input",()=>{N=40;render()});$("m").onclick=()=>{N+=40;render()};
 $("L").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=b.dataset.i;S.has(i)?S.delete(i):S.add(i);try{localStorage.setItem("saved",JSON.stringify([...S]))}catch(x){}render()});
-fetch("jobs.json").then(r=>r.json()).then(d=>{J=d.jobs;$("up").textContent=`${J.length} live remote jobs · updated ${new Date(d.updated).toLocaleString()}`;
-fill("c","Any / Worldwide",uniq(J.flatMap(j=>j.countries).filter(x=>x!=="Worldwide")));fill("k","All categories",uniq(J.map(j=>j.category.split(", ")[0])));fill("y","All types",uniq(J.map(j=>j.type)));fill("s","All sources",uniq(J.map(j=>j.source)));render()}).catch(()=>{$("up").textContent="";$("L").innerHTML='<div class="e">jobs.json not found yet. Run the “Update jobs” workflow once.</div>'});
+fetch("jobs.json").then(r=>r.json()).then(d=>{J=d.jobs;$("up").textContent=`${J.length} live jobs · updated ${new Date(d.updated).toLocaleString()}`;
+fill("c","Any / Worldwide",CTRY);fill("r","Any region",["Africa","Europe","Middle East","Americas","Asia-Pacific"]);fill("k","All industries",Object.keys(COL));fill("y","All types",uniq(J.map(j=>j.type)));fill("s","All sources",uniq(J.map(j=>j.source)));render()}).catch(()=>{$("up").textContent="";$("L").innerHTML='<div class="e">jobs.json not found yet. Run the “Update jobs” workflow once.</div>'});
 </script></body></html>
